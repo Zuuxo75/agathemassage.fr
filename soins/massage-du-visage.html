@@ -328,35 +328,21 @@ a{color:inherit}a:hover{opacity:.86}
 </footer>
 
 </div>
-<div id="cc" class="cc" role="region" aria-label="Cookies" hidden><p>J’aimerais mesurer la fréquentation du site et les clics avec Google Analytics, pour l’améliorer. Les cookies ne sont déposés qu’avec votre accord. <a href="/mentions-legales#cookies">Détails dans les mentions légales</a></p><div><button type="button" data-cc="0">Refuser</button><button type="button" data-cc="1">Accepter</button></div></div>
+<div id="cc" class="cc" role="region" aria-label="Cookies" hidden><p>J’aimerais mesurer la fréquentation du site et son utilisation avec Google Analytics, pour l’améliorer. Les cookies ne sont déposés qu’avec votre accord. <a href="/mentions-legales#cookies">Détails dans les mentions légales</a></p><div><button type="button" data-cc="0">Refuser</button><button type="button" data-cc="1">Accepter</button></div></div>
 <script>(function(){var d=document,h=d.querySelector('.hdr'),hero=d.querySelector('[data-hero]'),m=d.getElementById('menu'),b=d.querySelector('[data-menu-toggle]'),y0=scrollY;
 function st(){var y=scrollY,dy=y-y0;if(Math.abs(dy)<8&&y>0)return;if(h){h.classList.toggle('is-hidden',y>120&&dy>0&&(!m||m.hidden));if(hero)h.classList.toggle('is-solid',y>hero.offsetHeight-100||(m&&!m.hidden))}y0=y}
 addEventListener('scroll',st,{passive:true});st();
 if(b&&m)b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');if(hero)h.classList.toggle('is-solid',o||scrollY>hero.offsetHeight-100)});
-d.querySelectorAll('[data-rail-dir]').forEach(function(x){x.addEventListener('click',function(){var r=x.closest('section').querySelector('[data-rail]');if(r)r.scrollBy({left:x.getAttribute('data-rail-dir')*r.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});var ID='G-TE3Z639D70',K='cc-v1',c=d.getElementById('cc'),on=false;
-function ga(){on=true;window['ga-disable-'+ID]=false;if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+d.querySelectorAll('[data-rail-dir]').forEach(function(x){x.addEventListener('click',function(){var r=x.closest('section').querySelector('[data-rail]');if(r)r.scrollBy({left:x.getAttribute('data-rail-dir')*r.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})});var ID='G-TE3Z639D70',K='cc-v1',c=d.getElementById('cc');
+function sc(u){var s=d.createElement('script');s.async=true;s.src=u;d.head.appendChild(s)}
+function ga(){window['ga-disable-'+ID]=false;if(window.gtag)return;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
 var g={content_group:d.body.getAttribute('data-p'),cookie_expires:34128000},q=location.search;if(/[?&]utm_source=carte(&|$)/.test(q)&&q.indexOf('utm_medium')<0){g.campaign_source='carte';g.campaign_medium='qr';g.campaign_name='carte_de_visite'}
-gtag('config',ID,g);var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;d.head.appendChild(s);vues()}
+gtag('config',ID,g);sc('https://www.googletagmanager.com/gtag/js?id='+ID);sc('/assets/suivi.js')}
 function rd(){try{var v=JSON.parse(localStorage.getItem(K));if(v&&Date.now()-v.t<1.58e10)return v.a}catch(e){}return null}
-function clr(){on=false;window['ga-disable-'+ID]=true;d.cookie.split(';').forEach(function(k){k=k.split('=')[0].trim();if(k.indexOf('_ga')===0){['','; domain=.agathemassage.fr','; domain=agathemassage.fr'].forEach(function(x){d.cookie=k+'=; Max-Age=0; path=/'+x})}})}
-function wr(a){try{localStorage.setItem(K,JSON.stringify({a:a,t:Date.now()}))}catch(e){}c.hidden=true;if(a)ga();else clr()}
-function ev(n,p){if(on)gtag('event',n,p)}
-function zo(e){e=e&&e.closest('[data-s]');return e?e.getAttribute('data-s'):'Contenu de la page'}
-function tx(e){return e.textContent.replace(/\s+/g,' ').replace(/[ →+]+$/,'').trim().slice(0,100)}
-function vues(){if(!window.IntersectionObserver)return;var vu={},T={},o=new IntersectionObserver(function(l){l.forEach(function(i){var k=i.target.getAttribute('data-s');clearTimeout(T[k]);if(i.isIntersecting&&!vu[k])T[k]=setTimeout(function(){vu[k]=1;o.unobserve(i.target);ev('section_vue',{emplacement:k})},1000)})},{rootMargin:'-40% 0px -40% 0px'});d.querySelectorAll('main section[data-s]').forEach(function(x){o.observe(x)})}
+function clr(){window['ga-disable-'+ID]=true;d.cookie.split(';').forEach(function(k){k=k.split('=')[0].trim();if(k.indexOf('_ga')===0){['','; domain=.agathemassage.fr','; domain=agathemassage.fr'].forEach(function(x){d.cookie=k+'=; Max-Age=0; path=/'+x})}})}
+function wr(a){try{localStorage.setItem(K,JSON.stringify({a:a,t:Date.now()}))}catch(e){}c.hidden=true;if(a){ga();gtag('event','accord_cookies')}else clr()}
 var a=rd();if(a===null)c.hidden=false;else if(a)ga();
 c.addEventListener('click',function(e){var t=e.target.closest('[data-cc]');if(t)wr(t.getAttribute('data-cc')==='1')});
-d.querySelectorAll('[data-cc-open]').forEach(function(x){x.addEventListener('click',function(){c.hidden=false;c.querySelector('button').focus()})});
-d.addEventListener('click',function(e){if(!on)return;var t=e.target,l=t.closest('a,button,summary'),p={emplacement:zo(t)},u,x;
-if(!l){x=t.closest('main')&&(t.tagName==='IMG'?'Image : '+t.alt:(x=t.closest('li,div'))&&x.textContent.length<60&&x.textContent.indexOf('€')>0?'Tarif : '+[].map.call(x.children,tx).join(' · '):'');if(x){p.link_text=x.slice(0,100);ev('clic_sans_effet',p)}return}
-if(l.hasAttribute('data-menu-toggle')){if(l.getAttribute('aria-expanded')==='true')ev('ouverture_menu',{emplacement:'Menu mobile',link_text:'Menu'});return}
-u=l.getAttribute('href');if(!u)return;x=l.querySelector('h2,h3')||l;p.link_text=tx(x)||'Logo';
-if(u.indexOf('wa.me')>0){p.moyen='WhatsApp';x=/(?:réserver un|commander une) (.+?)(?: à domicile)?\.?$/.exec(decodeURIComponent(u.split('text=')[1]||''));p.demande=x?x[1]:'massage';ev('clic_whatsapp',p)}
-else if(u.indexOf('tel:')===0){p.moyen='Téléphone';ev('clic_telephone',p)}
-else if(u.indexOf('mailto:')===0){p.moyen='E-mail';ev('clic_email',p)}
-else{p.link_url=decodeURI(u);if(/\/soins\/./.test(u)){x=d.querySelector('.dd-panel a[href="'+u+'"]');p.massage_choisi=x?tx(x):p.link_text;ev('choix_massage',p)}else ev('clic_lien',p)}});
-d.addEventListener('toggle',function(e){var t=e.target,s=t.querySelector&&t.querySelector('summary');if(!s||!t.open)return;if(t.closest('#menu'))ev('ouverture_menu',{emplacement:'Menu mobile',link_text:tx(s)});else ev('ouverture_question',{emplacement:zo(t),question:tx(s.querySelector('h3')||s)})},true);
-d.addEventListener('copy',function(){var g=getSelection(),n=g.anchorNode,v=String(g).replace(/[\s.]/g,''),m=v.indexOf('767943264')>=0?'Téléphone':v.indexOf('contact@agathe')>=0?'E-mail':'';if(m)ev('copie_contact',{moyen:m,emplacement:zo(n&&(n.closest?n:n.parentElement))})});
-d.querySelectorAll('.rail').forEach(function(r){var f=0;r.addEventListener('scroll',function(){var e=r.scrollLeft+r.clientWidth>=r.scrollWidth-20?2:r.scrollLeft>40?1:0;while(f<e){f++;ev('defilement_massages',{emplacement:zo(r),link_text:f===1?'Défilement commencé':'Dernier massage atteint'})}},{passive:true})});})();</script>
+d.querySelectorAll('[data-cc-open]').forEach(function(x){x.addEventListener('click',function(){c.hidden=false;c.querySelector('button').focus()})});})();</script>
 </body>
 </html>
