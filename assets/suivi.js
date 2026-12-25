@@ -35,7 +35,7 @@
       l.forEach(function (i) {
         var u = i.target.getAttribute('href'), k = zone(i.target) + u; clearTimeout(M[k]);
         if (i.isIntersecting && !mv[k]) M[k] = setTimeout(function () {
-          mv[k] = 1; om.unobserve(i.target); ev('massage_vu', { massage: massage(u, i.target), emplacement: zone(i.target) });
+          mv[k] = 1; om.unobserve(i.target); ev('massage_vu', { massage_choisi: massage(u, i.target), emplacement: zone(i.target) });
         }, 1000);
       });
     }, { threshold: .6 });
@@ -104,7 +104,7 @@
     if (p.moyen) { contact = p.moyen; versOu('Vers ' + p.moyen); return; }
     if (u.charAt(0) !== '#') versOu('Vers une autre page');
     p.link_url = decodeURI(u);
-    if (/\/soins\/./.test(u)) { p.massage = massage(u, x); ev('choix_massage', p); } else ev('clic_lien', p);
+    if (/\/soins\/./.test(u)) { p.massage_choisi = massage(u, x); ev('choix_massage', p); } else ev('clic_lien', p);
   });
   d.addEventListener('toggle', function (e) {
     var t = e.target, s = t.querySelector && t.querySelector('summary'); if (!s || !t.open) return;
