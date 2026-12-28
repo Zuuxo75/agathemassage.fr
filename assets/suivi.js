@@ -97,7 +97,7 @@
     u = l.getAttribute('href'); if (!u) return;
     x = l.querySelector('h2,h3') || l; p.link_text = txt(x) || 'Logo';
     if (u.indexOf('wa.me') > 0) {
-      x = /(?:réserver un|commander une) (.+?)(?: à domicile)?\.?$/.exec(decodeURIComponent(u.split('text=')[1] || ''));
+      x = /(?:réserver une séance de|réserver un|commander une) (.+?)(?: à domicile)?\.?$/.exec(decodeURIComponent(u.split('text=')[1] || ''));
       p.moyen = 'WhatsApp'; p.demande = x ? x[1] : 'massage'; ev('clic_whatsapp', p);
     } else if (u.indexOf('tel:') === 0) { p.moyen = 'Téléphone'; ev('clic_telephone', p); }
     else if (u.indexOf('mailto:') === 0) { p.moyen = 'E-mail'; ev('clic_email', p); }
