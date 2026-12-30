@@ -6,7 +6,7 @@
   function ev(nom, p) { if (!w[OFF] && w.gtag) w.gtag('event', nom, p || {}); }
   function txt(e) { return (e ? e.textContent : '').replace(/\s+/g, ' ').replace(/[ →+]+$/, '').trim().slice(0, 100); }
   function zone(e) { e = e && e.closest && e.closest('[data-s]'); return e ? e.getAttribute('data-s') : 'Contenu de la page'; }
-  function massage(u, e) { var x = d.querySelector('.dd-panel a[href="' + u + '"]'); return x ? txt(x) : txt(e); }
+  function massage(u, e) { var x = d.querySelector('.dd-panel a[href="' + u + '"]'); return x ? x.getAttribute('data-fr') || txt(x) : txt(e); }
   function tous(s, f) { [].forEach.call(d.querySelectorAll(s), f); }
   var premiere = d.querySelector('main section[data-s]'), courante = premiere ? premiere.getAttribute('data-s') : 'Contenu de la page';
 
@@ -95,20 +95,22 @@
     if (l.hasAttribute('data-menu-toggle')) { x = l.getAttribute('aria-expanded') === 'true'; ev(x ? 'ouverture_menu' : 'fermeture_menu', { emplacement: 'Menu mobile', detail: x ? 'Menu' : 'Refermé sans choix' }); return; }
     if (l.hasAttribute('data-cc-open')) { ev('ouverture_cookies', p); return; }
     u = l.getAttribute('href'); if (!u) return;
+    if (l.hasAttribute('hreflang')) { p.detail = l.getAttribute('hreflang'); ev('choix_langue', p); versOu('Vers une autre langue'); return; }
     x = l.querySelector('h2,h3') || l; p.link_text = txt(x) || 'Logo';
     if (u.indexOf('wa.me') > 0) {
-      x = /(?:réserver une séance de|réserver un|commander une) (.+?)(?: à domicile)?\.?$/.exec(decodeURIComponent(u.split('text=')[1] || ''));
+      x = d.body.getAttribute('data-d'); x = x ? [0, x] : /(?:réserver une séance de|réserver un|commander une) (.+?)(?: à domicile)?\.?(?:\n|$)/.exec(decodeURIComponent(u.split('text=')[1] || ''));
       p.moyen = 'WhatsApp'; p.demande = x ? x[1] : 'massage'; ev('clic_whatsapp', p);
     } else if (u.indexOf('tel:') === 0) { p.moyen = 'Téléphone'; ev('clic_telephone', p); }
     else if (u.indexOf('mailto:') === 0) { p.moyen = 'E-mail'; ev('clic_email', p); }
     if (p.moyen) { contact = p.moyen; versOu('Vers ' + p.moyen); return; }
     if (u.charAt(0) !== '#') versOu('Vers une autre page');
     p.link_url = decodeURI(u);
-    if (/\/soins\/./.test(u)) { p.massage_choisi = massage(u, x); ev('choix_massage', p); } else ev('clic_lien', p);
+    if (/\/(soins|massages|masajes)\/./.test(u)) { p.massage_choisi = massage(u, x); ev('choix_massage', p); } else ev('clic_lien', p);
   });
   d.addEventListener('toggle', function (e) {
     var t = e.target, s = t.querySelector && t.querySelector('summary'); if (!s || !t.open) return;
-    if (t.closest('#menu')) ev('ouverture_menu', { emplacement: 'Menu mobile', detail: txt(s) });
+    if (t.closest('.lg')) ev('ouverture_menu', { emplacement: zone(t), detail: 'Langue' });
+    else if (t.closest('#menu')) ev('ouverture_menu', { emplacement: 'Menu mobile', detail: txt(s) });
     else ev('ouverture_question', { emplacement: zone(t), question: txt(s.querySelector('h3') || s) });
   }, true);
 
