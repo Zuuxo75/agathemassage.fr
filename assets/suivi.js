@@ -110,8 +110,8 @@
   d.addEventListener('toggle', function (e) {
     var t = e.target, s = t.querySelector && t.querySelector('summary'); if (!s || !t.open) return;
     if (t.closest('.lg')) ev('ouverture_menu', { emplacement: zone(t), detail: 'Langue' });
-    else if (t.closest('#menu')) ev('ouverture_menu', { emplacement: 'Menu mobile', detail: txt(s) });
-    else ev('ouverture_question', { emplacement: zone(t), question: txt(s.querySelector('h3') || s) });
+    else if (t.closest('#menu')) ev('ouverture_menu', { emplacement: 'Menu mobile', detail: 'Soins' });
+    else ev('ouverture_question', { emplacement: zone(t), question: (s.getAttribute('data-fr') || txt(s.querySelector('h3') || s)).slice(0, 100) });
   }, true);
 
   /* ---- Copie d'un numéro, d'un e-mail ou d'un texte ---- */
